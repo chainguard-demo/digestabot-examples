@@ -39,7 +39,9 @@ jobs:
 
     # The identity matches this file rather than the calling repository, so
     # any repository in the organization can call this workflow without an
-    # identity of its own, and none can assume it outside this workflow:
+    # identity of its own, and none can assume it outside this workflow.
+    # repository_owner_id stops repositories in other organizations calling
+    # it, which they can do whenever this repository is public:
     #   chainctl iam identities create digestabot-shared \
     #     --identity-issuer=https://token.actions.githubusercontent.com \
     #     --subject-pattern='.+' \
@@ -48,7 +50,7 @@ jobs:
     #     --role=registry.pull
     - uses: chainguard-dev/setup-chainctl@bfe7503a12660737d9d66d02d2610a399d804316 # v0.6.0
       with:
-        identity: "326bcde5903252f3ae2fe01c691b5a50f7046b5d/0c0555878a4ca420"
+        identity: "beab0c37b72ce75a761c6c653a8c60f51e34e4d4/ddf0f9e1b9aeb313"
 
     - uses: chainguard-dev/digestabot@afe360aa3b0c29d88844138e8fa0349384398967 # v1.3.1
       with:
