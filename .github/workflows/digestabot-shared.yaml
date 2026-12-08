@@ -1,0 +1,59 @@
+# Copyright 2026 Chainguard, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Digestabot (shared)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  digestabot:
+    name: Digestabot
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read # Clone the repository
+      id-token: write # Federate with octo-sts and chainctl; sign the commit with gitsign
+
+    steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      with:
+        egress-policy: audit
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # digestabot pushes with the octo-sts token; these would shadow it.
+        persist-credentials: false
+
+    # Mint a token to open the PR with — GitHub Actions isn't allowed to
+    # create pull requests here. Policy in .github/chainguard.
+    - uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05 # v1.1.1
+      id: octo-sts
+      with:
+        scope: ${{ github.repository }}
+        identity: digestabot-shared
+
+    # The identity matches this file rather than the calling repository, so
+    # any repository in the organization can call this workflow without an
+    # identity of its own, and none can assume it outside this workflow:
+    #   chainctl iam identities create digestabot-shared \
+    #     --identity-issuer=https://token.actions.githubusercontent.com \
+    #     --subject-pattern='.+' \
+    #     --claim-pattern='repository_owner_id:^<org-id>$' \
+    #     --claim-pattern='job_workflow_ref:^my-org/repo-name/\.github/workflows/digestabot-shared\.yaml@refs/heads/main$' \
+    #     --role=registry.pull
+    - uses: chainguard-dev/setup-chainctl@bfe7503a12660737d9d66d02d2610a399d804316 # v0.6.0
+      with:
+        identity: "326bcde5903252f3ae2fe01c691b5a50f7046b5d/0c0555878a4ca420"
+
+    - uses: chainguard-dev/digestabot@afe360aa3b0c29d88844138e8fa0349384398967 # v1.3.1
+      with:
+        token: ${{ steps.octo-sts.outputs.token }}
+        title-for-pr: 'Update Digests (Shared Workflow)'
+        commit-message: 'Update Digests (Shared Workflow)'
+        branch-for-pr: digestabot-shared
+        labels-for-pr: ''

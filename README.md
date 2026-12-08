@@ -11,6 +11,22 @@ The workflows create Pull Requests in this repository.
 
 Demonstrates the straightforward usage of `digestabot`.
 
+## Shared Workflow
+
+Runs `digestabot` from a reusable workflow, so other repositories in an
+organization can adopt it with a few lines and no Chainguard identity of their
+own.
+
+`digestabot-shared.yaml` authenticates with `chainctl` as an identity that
+matches the `job_workflow_ref` claim: the path and ref of the reusable
+workflow, rather than the repository calling it. Only jobs running that file
+from `main` can assume the identity, and a repository can't assume it from a
+workflow of its own.
+
+`shared-workflow.yaml` is the caller. It calls the workflow by branch, because
+`job_workflow_ref` carries the ref as the caller writes it, and a SHA doesn't
+match `refs/heads/main`.
+
 ## Chainctl Image Diff
 
 Runs `chainctl image diff` on the updates made by `digestabot`.
