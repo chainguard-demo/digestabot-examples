@@ -7,3 +7,10 @@ rules:
   dependabot-cooldown:
     config:
       days: 3
+  # shared-workflow.yaml calls digestabot-shared.yaml by branch, since its
+  # chainctl identity matches job_workflow_ref on refs/heads/main.
+  unpinned-uses:
+    config:
+      policies:
+        "chainguard-demo/digestabot-examples/*": ref-pin
+        "*": hash-pin
