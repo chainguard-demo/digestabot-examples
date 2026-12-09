@@ -45,7 +45,7 @@ jobs:
     # happens to the Docker Hub and Red Hat images in `job.yaml` -- neither
     # carries a keyless signature, so covering them would skip every update of
     # them. digestabot installs cosign itself when a policy is set.
-    - uses: chainguard-dev/digestabot@0031b8db9dd4e9a1159893c787a0e75875b0ac4d # main
+    - uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5 # v1.3.4
       id: digestabot
       with:
         token: ${{ steps.octo-sts.outputs.token }}
