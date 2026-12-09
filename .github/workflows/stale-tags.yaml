@@ -44,7 +44,7 @@ jobs:
     # being rebuilt, and the pinned image stops receiving patches while this
     # workflow goes on reporting no changes -- which reads exactly like
     # everything being up to date.
-    - uses: chainguard-dev/digestabot@afe360aa3b0c29d88844138e8fa0349384398967 # main
+    - uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5 # v1.3.4
       id: digestabot
       with:
         token: ${{ steps.octo-sts.outputs.token }}
