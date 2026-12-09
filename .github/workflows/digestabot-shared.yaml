@@ -52,7 +52,7 @@ jobs:
       with:
         identity: "beab0c37b72ce75a761c6c653a8c60f51e34e4d4/ddf0f9e1b9aeb313"
 
-    - uses: chainguard-dev/digestabot@afe360aa3b0c29d88844138e8fa0349384398967 # v1.3.1
+    - uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5 # v1.3.4
       with:
         token: ${{ steps.octo-sts.outputs.token }}
         title-for-pr: 'Update Digests (Shared Workflow)'
