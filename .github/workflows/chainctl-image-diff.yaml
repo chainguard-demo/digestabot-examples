@@ -65,7 +65,7 @@ jobs:
       id: download_grype
 
     # Install cosign. We'll use this to verify image signatures.
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
     # Run digestabot. Don't create the PR.
     - uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5 # v1.3.4
