@@ -8,8 +8,8 @@ spec:
     spec:
       restartPolicy: Never
       initContainers:
-      - image: cgr.dev/chainguard/cosign:latest-dev@sha256:1b3a26cd1266682b8b2710350d5938d01fce9ad230e813afdcc2d75125c0cf15
-      - image: cgr.dev/chainguard/python:latest@sha256:6cc531a9ee4256bad0d3911da829906cb3c14c1d4aba9640004a94c0adf694e8
+      - image: cgr.dev/chainguard/cosign:latest-dev@sha256:e8f3610fcfd74bae218e3fac05cbc84af3ebe16f66f00a523c0faf6606fb7aa1
+      - image: cgr.dev/chainguard/python:latest@sha256:ea8da0eebd0c6105286dfb7e69897f8df87cb49308dfa906ef44600b3dbe5e1f
       - image: registry.access.redhat.com/ubi9/openjdk-17-runtime:latest@sha256:24edfda67d1afae5fd48b193320ab2b357340fd06f6d8b4e3e8cd04db6ebebe8
-      - image: chainguard/node:latest-dev@sha256:39c8bdc2976cb54cc5078aeafd0716bf536d126058d5cec147ecee785c32f683
+      - image: chainguard/node:latest-dev@sha256:b5d7ab5f329765af5b03cd061d8f8c07d01758f9f137742fe8b282fdb39eec2b
       - image: docker.io/library/python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f
